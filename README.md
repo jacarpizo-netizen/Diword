@@ -1,0 +1,2 @@
+# Diword
+Diccionario tecnico
