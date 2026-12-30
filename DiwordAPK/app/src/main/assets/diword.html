@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diword</title><style>body{font-family:sans-serif;background:#e8f5e9;margin:16px;color:#123}button{background:#2e7d32;color:#fff;border:0;padding:14px;border-radius:10px;font-size:17px;margin:6px 0;width:100%}textarea{width:100%;height:130px;font-size:17px}#leer{font-size:21px;line-height:1.7;background:#fff;padding:14px;border-radius:10px}.w{cursor:pointer}.has{text-decoration:underline dotted #2e7d32 2px}#tip{position:fixed;background:#123;color:#fff;padding:10px;border-radius:8px;display:none;max-width:80%}</style>
+<h1>📚 Diword</h1><p>Toca una palabra y escucha su significado</p>
+<input type="file" id="f" accept=".txt,text/plain">
+<button onclick="document.getElementById('f').click()">📂 Importar archivo .txt</button>
+<textarea id="t">El ordenador guarda un archivo en la memoria. Un programa usa el procesador y la pantalla. En internet, un servidor usa la red.</textarea>
+<button onclick="leer()">Leer tocando palabras</button><div id="estado"></div><div id="leer"></div><div id="tip"></div>
+<script>
+const dic={ordenador:"Máquina que procesa información.",archivo:"Datos guardados con un nombre.",memoria:"Guarda datos temporalmente.",programa:"Instrucciones que realizan una tarea.",procesador:"Ejecuta instrucciones y cálculos.",pantalla:"Muestra textos e imágenes.",internet:"Red mundial de ordenadores.",servidor:"Ofrece datos a otros ordenadores.",red:"Ordenadores conectados entre sí."};
+f.onchange=async()=>{let file=f.files[0];if(!file)return;let s=await file.text();t.value=s;estado.textContent="Archivo importado: "+file.name;leer();f.value=""};
+function leer(){leerEl=document.getElementById('leer');leerEl.innerHTML="";t.value.split(/(\s+)/).forEach(p=>{let clean=p.toLowerCase().replace(/[^a-záéíóúñ]/g,"");let sp=document.createElement('span');sp.textContent=p;sp.className='w'+(dic[clean]?' has':'');if(dic[clean]){sp.onmouseenter=e=>show(clean,e);sp.onmouseleave=()=>tip.style.display='none';sp.onclick=e=>{show(clean,e);speechSynthesis.speak(new SpeechSynthesisUtterance(clean+". "+dic[clean]))}}leerEl.appendChild(sp)})}
+function show(w,e){tip.textContent=w+": "+dic[w];tip.style.display='block';tip.style.left=Math.min(e.clientX,innerWidth-220)+'px';tip.style.top=(e.clientY+18)+'px'}
+leer();
+</script>

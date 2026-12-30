@@ -1,0 +1,1 @@
+Sube todo a github.com en un repositorio Public, pestaña Actions, descarga Artifacts > Diword-APK, dentro app-debug.apk
